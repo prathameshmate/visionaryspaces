@@ -1,99 +1,127 @@
-import gallery1 from '../assets/gallery/gallery-1.jpg';
-import gallery2 from '../assets/gallery/gallery-2.jpg';
-import gallery3 from '../assets/gallery/gallery-3.jpg';
-import gallery4 from '../assets/gallery/gallery-4.jpg';
-import gallery5 from '../assets/gallery/gallery-5.jpg';
-import gallery6 from '../assets/gallery/gallery-6.jpg';
-import gallery7 from '../assets/gallery/gallery-7.jpg';
-import gallery8 from '../assets/gallery/gallery-8.jpg';
-import gallery9 from '../assets/gallery/gallery-9.jpg';
-import gallery10 from '../assets/gallery/gallery-10.jpg';
-import gallery11 from '../assets/gallery/gallery-11.jpg';
-import gallery12 from '../assets/gallery/gallery-12.jpg';
-import gallery13 from '../assets/gallery/gallery-13.jpg';
-import gallery14 from '../assets/gallery/gallery-14.jpg';
-import gallery15 from '../assets/gallery/gallery-15.jpg';
-import gallery16 from '../assets/gallery/gallery-16.jpg';
-import gallery17 from '../assets/gallery/gallery-17.jpg';
-import gallery18 from '../assets/gallery/gallery-18.jpg';
-import gallery19 from '../assets/gallery/gallery-19.jpg';
-import gallery20 from '../assets/gallery/gallery-20.jpg';
-import gallery21 from '../assets/gallery/gallery-21.jpg';
-import gallery22 from '../assets/gallery/gallery-22.jpg';
-import gallery23 from '../assets/gallery/gallery-23.jpg';
-import gallery24 from '../assets/gallery/gallery-24.jpg';
+const PORTFOLIO_BASE = '/assets/portfolio/';
 
-import northlightHero from '../assets/projects/northlight-hero.jpg';
-import meridianHero from '../assets/projects/meridian-hero.jpg';
-import emberHero from '../assets/projects/ember-hero.jpg';
-import stillwaterHero from '../assets/projects/stillwater-hero.jpg';
+const assetUrl = (filename) => encodeURI(`${PORTFOLIO_BASE}${filename}`);
+
+function makeGalleryItem(id, filename, naturalWidth, naturalHeight, alt, marginRight, alignSelf, eager = false) {
+  const ratio = naturalWidth / naturalHeight;
+  let targetHeight;
+
+  if (ratio >= 2.0) {
+    targetHeight = 300;
+  } else if (ratio >= 1.65) {
+    targetHeight = 330;
+  } else if (ratio >= 1.2) {
+    targetHeight = 380;
+  } else if (ratio >= 0.95) {
+    targetHeight = 420;
+  } else {
+    targetHeight = 500;
+  }
+
+  return {
+    id,
+    image: assetUrl(filename),
+    alt,
+    naturalWidth,
+    naturalHeight,
+    width: Math.round(targetHeight * ratio),
+    height: targetHeight,
+    marginRight,
+    alignSelf,
+    eager,
+  };
+}
 
 export const GALLERY_ITEMS = [
-  { id: 1, image: gallery1, alt: 'Northlight Studio brand composition', width: 420, height: 560, marginRight: 40, alignSelf: 'center', eager: true },
-  { id: 2, image: gallery2, alt: 'Meridian Architects typography detail', width: 400, height: 320, marginRight: 28, alignSelf: 'flex-start', eager: true },
-  { id: 3, image: gallery3, alt: 'Ember & Co logo on textured paper', width: 240, height: 300, marginRight: 56, alignSelf: 'flex-end', eager: true },
-  { id: 4, image: gallery4, alt: 'Stillwater Journal stationery suite', width: 560, height: 420, marginRight: 36, alignSelf: 'center', eager: true },
-  { id: 5, image: gallery5, alt: 'Aura Wellness digital interface', width: 320, height: 400, marginRight: 80, alignSelf: 'flex-start', eager: true },
-  { id: 6, image: gallery6, alt: 'Forge Collective packaging detail', width: 300, height: 240, marginRight: 32, alignSelf: 'center', eager: true },
-  { id: 7, image: gallery7, alt: 'Halcyon Press brand guidelines', width: 420, height: 560, marginRight: 48, alignSelf: 'flex-end', eager: true },
-  { id: 8, image: gallery8, alt: 'Drift Studio environmental signage', width: 400, height: 320, marginRight: 60, alignSelf: 'center', eager: true },
-  { id: 9, image: gallery9, alt: 'Northlight Studio color palette', width: 240, height: 300, marginRight: 40, alignSelf: 'flex-start', eager: false },
-  { id: 10, image: gallery10, alt: 'Meridian Architects business cards', width: 560, height: 420, marginRight: 28, alignSelf: 'center', eager: false },
-  { id: 11, image: gallery11, alt: 'Stillwater Journal editorial layout', width: 320, height: 400, marginRight: 56, alignSelf: 'flex-end', eager: false },
-  { id: 12, image: gallery12, alt: 'Ember & Co texture exploration', width: 300, height: 240, marginRight: 36, alignSelf: 'flex-start', eager: false },
-  { id: 13, image: gallery13, alt: 'Aura Wellness website design', width: 420, height: 560, marginRight: 80, alignSelf: 'center', eager: false },
-  { id: 14, image: gallery14, alt: 'Forge Collective letterhead', width: 400, height: 320, marginRight: 32, alignSelf: 'center', eager: false },
-  { id: 15, image: gallery15, alt: 'Halcyon Press product photography', width: 240, height: 300, marginRight: 48, alignSelf: 'flex-end', eager: false },
-  { id: 16, image: gallery16, alt: 'Drift Studio poster design', width: 560, height: 420, marginRight: 60, alignSelf: 'flex-start', eager: false },
-  { id: 17, image: gallery17, alt: 'Northlight Studio mobile app', width: 320, height: 400, marginRight: 40, alignSelf: 'center', eager: false },
-  { id: 18, image: gallery18, alt: 'Meridian Architects monogram detail', width: 300, height: 240, marginRight: 28, alignSelf: 'center', eager: false },
-  { id: 19, image: gallery19, alt: 'Halcyon Press book cover', width: 420, height: 560, marginRight: 56, alignSelf: 'flex-end', eager: false },
-  { id: 20, image: gallery20, alt: 'Aura Wellness iconography set', width: 400, height: 320, marginRight: 36, alignSelf: 'flex-start', eager: false },
-  { id: 21, image: gallery21, alt: 'Forge Collective brand pattern', width: 240, height: 300, marginRight: 80, alignSelf: 'center', eager: false },
-  { id: 22, image: gallery22, alt: 'Ember & Co print collateral', width: 560, height: 420, marginRight: 32, alignSelf: 'center', eager: false },
-  { id: 23, image: gallery23, alt: 'Stillwater Journal typography specimen', width: 320, height: 400, marginRight: 48, alignSelf: 'flex-end', eager: false },
-  { id: 24, image: gallery24, alt: 'Drift Studio brand elements', width: 300, height: 240, marginRight: 60, alignSelf: 'flex-start', eager: false },
+  makeGalleryItem(1, 'Shilp Twin Towers - Final - SKILLHOUSE (3).jpg.jpeg', 6000, 4612, 'Shilp Twin Tower architectural exterior at dusk', 44, 'center', true),
+  makeGalleryItem(2, '1.png', 2750, 1536, 'Suma Shilp aerial dusk perspective', 36, 'flex-start', true),
+  makeGalleryItem(3, 'Shilp Twin Towers - Final - SKILLHOUSE (14).jpg.jpeg', 4800, 6000, 'Shilp Twin Tower vertical facade study', 48, 'flex-end', true),
+  makeGalleryItem(4, 'FINAL ENTRANCE VIEW.jpg.jpeg', 5000, 3750, 'Shivalik Curv entrance plaza and sculpture', 40, 'center', true),
+  makeGalleryItem(5, 'Final_Atrium_Top_View.jpg.jpeg', 5000, 6670, 'Curving architectural atrium top-down view', 52, 'flex-start', true),
+  makeGalleryItem(6, '8.png', 2752, 1536, 'Suma Shilp golden hour tower view', 44, 'center', true),
+  makeGalleryItem(7, 'Shilp Twin Towers - Final - SKILLHOUSE (16).jpg.jpeg', 4800, 6000, 'Shilp Twin Tower twilight lattice elevation', 48, 'flex-end'),
+  makeGalleryItem(8, 'Entrance View.jpg.jpeg', 7680, 3272, 'Shivalik Curv panoramic entrance elevation', 44, 'center'),
+  makeGalleryItem(9, 'Final_Render-cam-05.jpg.jpeg', 5000, 3750, 'Shivalik Curv curved diagrid tower exterior', 40, 'flex-start'),
+  makeGalleryItem(10, '25th_Floor_Workstation_View.jpg.jpeg', 5000, 2813, 'High-rise 25th floor workstation interior', 48, 'center'),
+  makeGalleryItem(11, 'Final_Render-cam-08.jpg.jpeg', 3543, 5000, 'Shivalik Curv upward facade perspective', 44, 'flex-end'),
+  makeGalleryItem(12, 'Shilp Twin Towers - Final - SKILLHOUSE (10).jpg.jpeg', 6000, 3359, 'Shilp Twin Tower podium canopy plaza', 40, 'center'),
+  makeGalleryItem(13, '13.jpeg', 1600, 1200, 'Sculptural double-height reception lobby', 44, 'flex-start'),
+  makeGalleryItem(14, 'Shilp Twin Towers - Final - SKILLHOUSE (5).jpg.jpeg', 4800, 6000, 'Shilp Twin Tower stepped entry terrace', 52, 'flex-end'),
+  makeGalleryItem(15, '2.png', 2750, 1536, 'Suma Shilp frontal twilight elevation', 36, 'center'),
+  makeGalleryItem(16, 'Final_Render-cam-06.jpg.jpeg', 5000, 5000, 'Shivalik Curv evening city skyline render', 44, 'flex-start'),
+  makeGalleryItem(17, '30th_Floor_Director_s_Cabin_view_B.jpg.jpeg', 5000, 3750, '30th floor director cabin interior', 40, 'center'),
+  makeGalleryItem(18, 'Final_Atriuam_Bottom_View.jpg.jpeg', 5000, 5882, 'Atrium upward architectural void view', 48, 'flex-end'),
+  makeGalleryItem(19, 'Shilp Twin Towers - Final - SKILLHOUSE (1).jpg.jpeg', 6000, 3375, 'Shilp Twin Tower wide twilight view', 40, 'center'),
+  makeGalleryItem(20, 'LOBBY RENDER.png', 1909, 815, 'Parametric sculpted architectural lobby', 48, 'flex-start'),
+  makeGalleryItem(21, 'Final_Render-cam-2.jpg.jpeg', 3750, 5000, 'Shivalik Curv street-level twilight view', 44, 'flex-end'),
+  makeGalleryItem(22, '6-1.png', 2750, 1536, 'Suma Shilp retail podium colonnade', 36, 'center'),
+  makeGalleryItem(23, 'Shilp Twin Towers - Final - SKILLHOUSE (2).jpg.jpeg', 5003, 6000, 'Shilp Twin Tower double-height glass lobby', 48, 'flex-start'),
+  makeGalleryItem(24, 'Final_Cafe_View.jpg.jpeg', 5000, 2813, 'Biophilic corporate cafe interior', 40, 'center'),
+  makeGalleryItem(25, 'Final_Render-cam-09.jpg.jpeg', 3540, 5000, 'Shivalik Curv full tower silhouette', 48, 'flex-end'),
+  makeGalleryItem(26, 'Shilp Twin Towers - Final - SKILLHOUSE (9).jpg.jpeg', 6000, 3375, 'Shilp Twin Tower central courtyard plaza', 40, 'center'),
+  makeGalleryItem(27, '7-1.png', 2754, 1536, 'Suma Shilp vertical fins and sky garden', 36, 'flex-start'),
+  makeGalleryItem(28, 'Final_Atrium_View.jpg.jpeg', 3749, 5000, 'Landscaped multi-level atrium interior', 48, 'flex-end'),
+  makeGalleryItem(29, 'Terrace_Metting_View copy.jpg.jpeg', 5000, 2500, 'Terrace meeting lounge panoramic view', 44, 'center'),
+  makeGalleryItem(30, 'Shilp Twin Towers - Final - SKILLHOUSE (15).jpg.jpeg', 4800, 6000, 'Shilp Twin Tower blue hour corner view', 48, 'flex-start'),
+  makeGalleryItem(31, '3-1.png', 2754, 1536, 'Suma Shilp misty morning massing render', 36, 'center'),
+  makeGalleryItem(32, 'Final_Render-cam-07.jpg.jpeg', 5000, 3750, 'Shivalik Curv aerial urban context view', 44, 'flex-end'),
+  makeGalleryItem(33, 'Shilp Twin Towers - Final - SKILLHOUSE (12).jpg.jpeg', 6000, 3362, 'Shilp Twin Tower upward glazed facade', 40, 'center'),
+  makeGalleryItem(34, 'Final_Store_View 01_option.jpg.jpeg', 5000, 3750, 'Minimalist retail showroom interior', 44, 'flex-start'),
+  makeGalleryItem(35, 'Final_Render-cam-4.jpg.jpeg', 3545, 5000, 'Shivalik Curv sunset approach perspective', 48, 'flex-end'),
+  makeGalleryItem(36, '9-1.png', 2754, 1536, 'Suma Shilp cantilevered upper terraces', 36, 'center'),
+  makeGalleryItem(37, 'Shilp Twin Towers - Final - SKILLHOUSE (4).jpg.jpeg', 4800, 6000, 'Shilp Twin Tower daylight street view', 48, 'flex-start'),
+  makeGalleryItem(38, 'Final_Render-plan view.jpg.jpeg', 5000, 2500, 'Shivalik Curv site masterplan aerial view', 44, 'center'),
+  makeGalleryItem(39, '4.png', 2750, 1536, 'Suma Shilp symmetrical daylight elevation', 36, 'flex-end'),
+  makeGalleryItem(40, 'Shilp Twin Towers - Final - SKILLHOUSE (6).jpg.jpeg', 6000, 3375, 'Shilp Twin Tower cantilevered crown view', 40, 'center'),
+  makeGalleryItem(41, '10-1.png', 2754, 1536, 'Suma Shilp recessed sky terrace detail', 36, 'flex-start'),
+  makeGalleryItem(42, 'Final_Basement_View.jpg.jpeg', 5000, 2813, 'Basement parking infrastructure view', 44, 'flex-end'),
+  makeGalleryItem(43, 'Shilp Twin Towers - Final - SKILLHOUSE (13).jpg.jpeg', 6000, 4158, 'Shilp Twin Tower illuminated night skyline', 44, 'center'),
+  makeGalleryItem(44, '5-1.png', 2754, 1536, 'Suma Shilp lush green podium render', 36, 'flex-start'),
+  makeGalleryItem(45, 'Final_Render-cam-3.jpg.jpeg', 5000, 3750, 'Shivalik Curv golden hour facade render', 44, 'flex-end'),
+  makeGalleryItem(46, 'Shilp Twin Towers - Final - SKILLHOUSE (7).jpg.jpeg', 6000, 4500, 'Shilp Twin Tower aerial perspective', 40, 'center'),
+  makeGalleryItem(47, '11.png', 2754, 1536, 'Suma Shilp vertical louver facade detail', 36, 'flex-start'),
+  makeGalleryItem(48, 'Shilp Twin Towers - Final - SKILLHOUSE (11).jpg.jpeg', 6000, 3375, 'Shilp Twin Tower landscaped street frontage', 44, 'flex-end'),
+  makeGalleryItem(49, '3-2.png', 2754, 1536, 'Suma Shilp dusk street perspective', 36, 'center'),
+  makeGalleryItem(50, '5-2.png', 2754, 1536, 'Suma Shilp sunlit garden facade render', 36, 'flex-start'),
+  makeGalleryItem(51, '6-2.png', 2750, 1536, 'Suma Shilp ground retail entrance view', 36, 'flex-end'),
+  makeGalleryItem(52, '7-2.png', 2754, 1536, 'Suma Shilp mid-level landscaped facade', 36, 'center'),
+  makeGalleryItem(53, '9-2.png', 2754, 1536, 'Suma Shilp warm evening terrace lighting', 36, 'flex-start'),
+  makeGalleryItem(54, '10-2.png', 2754, 1536, 'Suma Shilp recessed balcony lighting study', 48, 'center'),
 ];
 
 export const FEATURED_PROJECTS = [
   {
-    id: 'northlight-studio',
-    title: 'Northlight Studio',
-    category: 'Brand Identity',
-    year: '2024',
+    id: 'shilp-twin-tower',
+    title: 'SHILP TWIN TOWER',
+    category: 'High-Rise Commercial',
+    href: 'https://drive.google.com/file/d/1GobYMo9ef-xJhY8aw8A6qIEoNFUiakGV/view?usp=sharing',
     aspectRatio: '4 / 5',
-    image: northlightHero,
-    alt: 'Northlight Studio',
+    objectPosition: 'center',
+    image: assetUrl('Shilp Twin Towers - Final - SKILLHOUSE (16).jpg.jpeg'),
+    alt: 'SHILP TWIN TOWER exterior architectural render',
     delay: 0,
   },
   {
-    id: 'meridian-architects',
-    title: 'Meridian Architects',
-    category: 'Visual System',
-    year: '2024',
+    id: 'suma-shilp',
+    title: 'SUMA SHILP',
+    category: 'Commercial Architecture',
+    href: 'https://drive.google.com/file/d/1UxRaMoFkjcJjbS5mRTvJcRpD9n4lxMqY/view?usp=sharing',
     aspectRatio: '16 / 10',
-    image: meridianHero,
-    alt: 'Meridian Architects',
+    objectPosition: 'center',
+    image: assetUrl('8.png'),
+    alt: 'SUMA SHILP architectural facade render',
     delay: 100,
   },
   {
-    id: 'ember-and-co',
-    title: 'Ember & Co',
-    category: 'Brand Refresh',
-    year: '2023',
+    id: 'shivalik-curv',
+    title: 'SHIVALIK CURV',
+    category: 'Iconic Tower & Entrance',
+    href: 'https://drive.google.com/file/d/1yuht9yE8_L_5J2laoGVUWRxDV3CrhNMY/view?usp=sharing',
     aspectRatio: '16 / 10',
-    image: emberHero,
-    alt: 'Ember & Co',
+    objectPosition: 'center 62%',
+    image: assetUrl('FINAL ENTRANCE VIEW.jpg.jpeg'),
+    alt: 'SHIVALIK CURV entrance and facade render',
     delay: 200,
   },
-  {
-    id: 'stillwater-journal',
-    title: 'Stillwater Journal',
-    category: 'Editorial Design',
-    year: '2023',
-    aspectRatio: '4 / 5',
-    image: stillwaterHero,
-    alt: 'Stillwater Journal',
-    delay: 300,
-  },
+,
 ];

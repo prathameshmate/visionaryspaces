@@ -16,17 +16,22 @@ export function About() {
             </ScrollReveal>
 
             <ScrollReveal delay={100}>
-              <blockquote className="about-quote">{about.quote}</blockquote>
+              <div className="about-paragraphs">
+                {about.paragraphs.map((paragraph, index) => (
+                  <p
+                    key={index}
+                    className={`editorial-body about-paragraph ${
+                      index === 0 ? 'is-lead' : ''
+                    }`}
+                  >
+                    {paragraph}
+                  </p>
+                ))}
+              </div>
             </ScrollReveal>
 
             <ScrollReveal delay={200}>
-              <p className="editorial-body about-description">
-                {about.description}
-              </p>
-            </ScrollReveal>
-
-            <ScrollReveal delay={300}>
-              <a href={about.ctaHref} className="arrow-link">
+              <a href={about.ctaHref} className="arrow-link about-cta">
                 <span>{about.ctaLabel}</span>
                 <ArrowRightIcon />
               </a>

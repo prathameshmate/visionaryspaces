@@ -25,27 +25,32 @@
 }
 
 .about-eyebrow {
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.75rem;
 }
 
-.about-quote {
-  font-family: var(--font-serif);
-  font-weight: 400;
-  font-size: 1.875rem;
-  line-height: 1.375;
+.about-paragraphs {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin-bottom: 2.25rem;
+}
+
+.about-paragraph {
+  line-height: 1.7;
   color: var(--ink);
-  margin-bottom: 2rem;
+}
+
+.about-paragraph.is-lead {
+  font-size: 1.125rem;
+  line-height: 1.65;
+  color: var(--ink);
 }
 
 @media (min-width: 768px) {
-  .about-quote {
-    font-size: 2.25rem;
-    line-height: 1.375;
+  .about-paragraph.is-lead {
+    font-size: 1.25rem;
+    line-height: 1.65;
   }
-}
-
-.about-description {
-  margin-bottom: 2rem;
 }
 
 .about-image-frame {

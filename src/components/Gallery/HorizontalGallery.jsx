@@ -9,7 +9,8 @@ export function HorizontalGallery() {
   const trackRef = useRef(null);
   const progressRef = useRef(null);
   const maxScrollRef = useRef(0);
-  const [sectionHeight, setSectionHeight] = useState(5800);
+  const scrollRangeRef = useRef(1);
+  const [sectionHeight, setSectionHeight] = useState(8000);
 
   const syncScrollPosition = useCallback(() => {
     const section = sectionRef.current;
@@ -18,11 +19,12 @@ export function HorizontalGallery() {
     if (!section || !track) return;
 
     const maxScroll = maxScrollRef.current;
+    const scrollRange = scrollRangeRef.current;
     const rect = section.getBoundingClientRect();
-    const scrolled = Math.min(maxScroll, Math.max(0, -rect.top));
-    const ratio = maxScroll > 0 ? scrolled / maxScroll : 0;
+    const scrolled = Math.min(scrollRange, Math.max(0, -rect.top));
+    const ratio = scrollRange > 0 ? scrolled / scrollRange : 0;
 
-    track.style.transform = `translate3d(${-scrolled}px, 0, 0)`;
+    track.style.transform = `translate3d(${-ratio * maxScroll}px, 0, 0)`;
     if (progressEl) {
       progressEl.style.width = `${ratio * 100}%`;
     }
@@ -36,9 +38,14 @@ export function HorizontalGallery() {
       const viewportWidth = window.innerWidth;
       const viewportHeight = window.innerHeight;
       const maxScroll = Math.max(0, track.scrollWidth - viewportWidth);
+      const scrollRange =
+        maxScroll > 0
+          ? Math.max(viewportHeight * 2.5, Math.round(maxScroll * 0.45))
+          : 0;
 
       maxScrollRef.current = maxScroll;
-      setSectionHeight(maxScroll + viewportHeight);
+      scrollRangeRef.current = Math.max(1, scrollRange);
+      setSectionHeight(scrollRange + viewportHeight);
       syncScrollPosition();
     };
 
@@ -99,12 +106,14 @@ export function HorizontalGallery() {
                 style={{
                   '--item-w': `${item.width}px`,
                   '--item-h': `${item.height}px`,
-                  '--item-ratio': `${item.width} / ${item.height}`,
+                  '--item-ratio': `${item.naturalWidth} / ${item.naturalHeight}`,
                 }}
               >
                 <img
                   src={item.image}
                   alt={item.alt}
+                  width={item.naturalWidth}
+                  height={item.naturalHeight}
                   loading={item.eager ? 'eager' : 'lazy'}
                   className="gallery-item-image"
                 />

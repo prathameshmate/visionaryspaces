@@ -19,11 +19,11 @@ export function Projects() {
           {FEATURED_PROJECTS.map((project) => (
             <ScrollReveal key={project.id} delay={project.delay}>
               <a
-                href={CLIENT_DATA.social.instagram}
+                href={project.href}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="project-card"
-                aria-label={`${project.title} (${project.category}, ${project.year}) — View on Instagram`}
+                aria-label={`${project.title} — Open project file in new tab`}
               >
                 <div
                   className="project-card-media"
@@ -33,7 +33,9 @@ export function Projects() {
                     src={project.image}
                     alt={project.alt}
                     loading="lazy"
+                    decoding="async"
                     className="project-card-image"
+                    style={{ objectPosition: project.objectPosition || 'center' }}
                   />
                   <div className="project-card-overlay" aria-hidden="true" />
                 </div>
@@ -45,7 +47,7 @@ export function Projects() {
                       {project.category}
                     </span>
                     <span className="project-card-dot" aria-hidden="true" />
-                    <span>{project.year}</span>
+                    <span className="project-card-link-hint">View Project</span>
                   </div>
                 </div>
               </a>

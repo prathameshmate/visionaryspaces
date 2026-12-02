@@ -36,11 +36,13 @@ export const CLIENT_DATA = {
     ctaHref: '#work',
   },
   about: {
-    eyebrow: 'About',
-    quote:
-      '"Good design is invisible. It solves problems without drawing attention to itself."',
-    description:
-      'Bringing a strategic and thoughtful approach to every project, my work is rooted in the belief that the most enduring spaces and identities are built on clarity, consistency, and restraint.',
+    eyebrow: 'About Me',
+    paragraphs: [
+      'I am an architect who sees design as an ongoing conversation between people, place, and purpose. For me, architecture is about understanding people and solving real problems to shape places that feel purposeful and lasting.',
+      'My process begins with observation and reflection. Good design does not need to be loud; it needs to be honest, thoughtful, and timeless.',
+      'I enjoy every stage of a project, from the first concept sketch to technical coordination and on-site decisions. My experience spans residential, commercial, industrial, and high-rise projects, including design development, BIM, construction documentation, facade coordination, consultant coordination, and project execution.',
+      'Detail-oriented and collaborative, I thrive where design, technology, and execution meet. I believe the best ideas emerge when people work toward a shared vision. I remain curious and constantly evolving, and aim to create spaces that are meaningful, technically sound, and built with integrity.',
+    ],
     ctaLabel: 'Connect with me',
     ctaHref: '#contact',
   },

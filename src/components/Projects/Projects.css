@@ -117,6 +117,10 @@
   background-color: var(--ink-muted);
 }
 
+.project-card-link-hint {
+  color: var(--ink-muted);
+}
+
 .projects-footer-cta {
   margin-top: 4rem;
 }
