@@ -123,5 +123,4 @@ export const FEATURED_PROJECTS = [
     alt: 'SHIVALIK CURV entrance and facade render',
     delay: 200,
   },
-,
 ];
