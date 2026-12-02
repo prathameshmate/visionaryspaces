@@ -1,3 +1,11 @@
+@font-face {
+  font-family: 'ITC Eras Medium';
+  src: url('./assets/fonts/itc-eras-medium.otf') format('opentype');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   --background: hsl(45, 20%, 98%);
   --foreground: hsl(0, 0%, 10%);
@@ -24,8 +32,8 @@
   --contact-border: hsl(0, 0%, 20%);
   --contact-selection-blue: #0593f9;
 
-  --font-serif: 'Instrument Serif', Georgia, serif;
-  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: 'ITC Eras Medium', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: 'ITC Eras Medium', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
