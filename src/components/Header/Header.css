@@ -19,7 +19,7 @@
 }
 
 .site-header.is-scrolled {
-  background-color: hsla(45, 20%, 98%, 0.95);
+  background-color: hsla(45, 20%, 98%, 1);
   backdrop-filter: blur(4px);
   -webkit-backdrop-filter: blur(4px);
   padding: 1rem 0;

@@ -10,7 +10,7 @@ export function HorizontalGallery() {
   const progressRef = useRef(null);
   const maxScrollRef = useRef(0);
   const scrollRangeRef = useRef(1);
-  const [sectionHeight, setSectionHeight] = useState(8000);
+  const [sectionHeight, setSectionHeight] = useState(3200);
 
   const syncScrollPosition = useCallback(() => {
     const section = sectionRef.current;
@@ -38,10 +38,7 @@ export function HorizontalGallery() {
       const viewportWidth = window.innerWidth;
       const viewportHeight = window.innerHeight;
       const maxScroll = Math.max(0, track.scrollWidth - viewportWidth);
-      const scrollRange =
-        maxScroll > 0
-          ? Math.max(viewportHeight * 2.5, Math.round(maxScroll * 0.45))
-          : 0;
+      const scrollRange = maxScroll > 0 ? Math.max(viewportHeight, maxScroll) : 0;
 
       maxScrollRef.current = maxScroll;
       scrollRangeRef.current = Math.max(1, scrollRange);
@@ -114,7 +111,7 @@ export function HorizontalGallery() {
                   alt={item.alt}
                   width={item.naturalWidth}
                   height={item.naturalHeight}
-                  loading={item.eager ? 'eager' : 'lazy'}
+                  loading="eager"
                   className="gallery-item-image"
                 />
               </div>

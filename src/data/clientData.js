@@ -1,5 +1,5 @@
-import clientPortrait from '../../public/assets/portfolio/client-portrait.webp';
-import contactBg from '../../public/assets/portfolio/contact-bg.webp';
+const clientPortrait = '/assets/portfolio/client-portrait.webp';
+const contactBg = '/assets/portfolio/contact-bg.webp';
 
 const INSTAGRAM_URL =
   'https://www.instagram.com/pranali_mate_?lqvp=MzdpbHQzenRoZjRn';
