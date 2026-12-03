@@ -11,7 +11,10 @@ export function Hero() {
         <div className="hero-grid">
           <div className="hero-text-col">
             <p className="eyebrow hero-eyebrow">{hero.eyebrow}</p>
-            <h1 className="editorial-h1 hero-title">{hero.heading}</h1>
+            <h1 className="editorial-h1 hero-title">
+              <span className="hero-title-small">{hero.headingSmall}</span>
+              <span className="hero-title-large">{hero.headingLarge}</span>
+            </h1>
             <p className="hero-subtitle">{hero.subtitle}</p>
             <a href={hero.ctaHref} className="arrow-link">
               <span>{hero.ctaLabel}</span>

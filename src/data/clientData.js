@@ -1,4 +1,4 @@
-const clientPortrait = '/assets/portfolio/client-portrait.webp';
+const clientPortrait = '/assets/portfolio/client-portrait.jpeg';
 const contactBg = '/assets/portfolio/contact-bg.webp';
 
 const INSTAGRAM_URL =
@@ -29,10 +29,11 @@ export const CLIENT_DATA = {
     { label: 'Contact', href: '#contact' },
   ],
   hero: {
-    eyebrow: 'Design & Brand Strategy',
-    heading: 'Editorial Portfolio',
-    subtitle: 'Refined portfolio for creatives',
-    ctaLabel: 'View Selected Work',
+    eyebrow: 'Architect Pranali Mate',
+    headingSmall: 'Architecture',
+    headingLarge: 'Portfolio',
+    subtitle: 'From concept to construction.',
+    ctaLabel: 'View Selected Projects',
     ctaHref: '#work',
   },
   about: {
