@@ -6,10 +6,12 @@ import './HorizontalGallery.css';
 
 export function HorizontalGallery() {
   const sectionRef = useRef(null);
+  const stickyRef = useRef(null);
   const trackRef = useRef(null);
   const progressRef = useRef(null);
   const maxScrollRef = useRef(0);
   const scrollRangeRef = useRef(1);
+  const stickyTopRef = useRef(0);
   const [sectionHeight, setSectionHeight] = useState(3200);
 
   const syncScrollPosition = useCallback(() => {
@@ -20,8 +22,9 @@ export function HorizontalGallery() {
 
     const maxScroll = maxScrollRef.current;
     const scrollRange = scrollRangeRef.current;
+    const stickyTop = stickyTopRef.current;
     const rect = section.getBoundingClientRect();
-    const scrolled = Math.min(scrollRange, Math.max(0, -rect.top));
+    const scrolled = Math.min(scrollRange, Math.max(0, stickyTop - rect.top));
     const ratio = scrollRange > 0 ? scrolled / scrollRange : 0;
 
     track.style.transform = `translate3d(${-ratio * maxScroll}px, 0, 0)`;
@@ -33,16 +36,20 @@ export function HorizontalGallery() {
   useEffect(() => {
     const measureLayout = () => {
       const track = trackRef.current;
-      if (!track) return;
+      const stickyEl = stickyRef.current;
+      if (!track || !stickyEl) return;
 
       const viewportWidth = window.innerWidth;
-      const viewportHeight = window.innerHeight;
+      const stickyHeight = stickyEl.offsetHeight || window.innerHeight;
+      const stickyTop = parseFloat(window.getComputedStyle(stickyEl).top) || 0;
       const maxScroll = Math.max(0, track.scrollWidth - viewportWidth);
-      const scrollRange = maxScroll > 0 ? Math.max(viewportHeight, maxScroll) : 0;
+      const scrollRange =
+        maxScroll > 0 ? Math.max(stickyHeight, maxScroll) : 0;
 
+      stickyTopRef.current = stickyTop;
       maxScrollRef.current = maxScroll;
       scrollRangeRef.current = Math.max(1, scrollRange);
-      setSectionHeight(scrollRange + viewportHeight);
+      setSectionHeight(scrollRange + stickyHeight);
       syncScrollPosition();
     };
 
@@ -76,7 +83,7 @@ export function HorizontalGallery() {
       role="region"
       style={{ height: `${sectionHeight}px` }}
     >
-      <div className="gallery-sticky-frame">
+      <div ref={stickyRef} className="gallery-sticky-frame">
         <div className="gallery-label-desktop" aria-hidden="true">
           <span>Selected Work</span>
         </div>

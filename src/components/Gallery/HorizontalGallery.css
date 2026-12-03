@@ -5,11 +5,18 @@
 
 .gallery-sticky-frame {
   position: sticky;
-  top: 0;
-  height: 100dvh;
+  top: 64px;
+  height: clamp(390px, 56dvh, 470px);
   width: 100%;
   overflow: hidden;
   background-color: var(--secondary);
+}
+
+@media (min-width: 768px) {
+  .gallery-sticky-frame {
+    top: 0;
+    height: 100dvh;
+  }
 }
 
 .gallery-label-desktop {
@@ -18,8 +25,8 @@
 
 .gallery-label-mobile {
   position: absolute;
-  left: 1.5rem;
-  top: 2rem;
+  left: 1.25rem;
+  top: 1.125rem;
   z-index: 10;
 }
 
@@ -54,15 +61,17 @@
   height: 100%;
   display: flex;
   align-items: center;
-  padding-top: 80px;
-  padding-bottom: 80px;
-  padding-left: 3.5rem;
-  padding-right: 3.5rem;
+  padding-top: 52px;
+  padding-bottom: 46px;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
   will-change: transform;
 }
 
 @media (min-width: 768px) {
   .gallery-track {
+    padding-top: 80px;
+    padding-bottom: 80px;
     padding-left: 6rem;
     padding-right: 6rem;
   }
@@ -101,14 +110,22 @@
 
 @media (max-width: 767px) {
   .gallery-item-link {
-    margin-right: 24px !important;
+    margin-right: 14px !important;
+  }
+
+  .gallery-item-link:nth-child(odd) {
+    align-self: flex-start !important;
+  }
+
+  .gallery-item-link:nth-child(even) {
+    align-self: flex-end !important;
   }
 
   .gallery-item-frame {
     width: min(
       var(--item-w),
-      82vw,
-      calc((100dvh - 190px) * (var(--item-ratio)))
+      58vw,
+      calc(210px * (var(--item-ratio)))
     );
   }
 }
@@ -142,8 +159,8 @@
 
 .gallery-scroll-hint {
   position: absolute;
-  bottom: 1.5rem;
-  right: 1.5rem;
+  bottom: 0.875rem;
+  right: 1.25rem;
   z-index: 10;
   display: flex;
   align-items: center;
@@ -156,6 +173,7 @@
 
 @media (min-width: 768px) {
   .gallery-scroll-hint {
+    bottom: 1.5rem;
     right: 2.5rem;
   }
 }
