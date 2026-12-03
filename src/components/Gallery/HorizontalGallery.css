@@ -4,21 +4,19 @@
 }
 
 .gallery-sticky-frame {
-  position: sticky;
-  top: 64px;
-  height: calc(100dvh - 64px);
+  position: relative;
   width: 100%;
   overflow: hidden;
   background-color: var(--secondary);
-  display: flex;
-  align-items: center;
+  padding: 3.5rem 0 3.25rem;
 }
 
 @media (min-width: 768px) {
   .gallery-sticky-frame {
+    position: sticky;
     top: 0;
     height: 100dvh;
-    display: block;
+    padding: 0;
   }
 }
 
@@ -27,10 +25,8 @@
 }
 
 .gallery-label-mobile {
-  position: absolute;
-  left: 1.25rem;
-  top: 1.25rem;
-  z-index: 10;
+  padding-inline: 1.25rem;
+  margin-bottom: 1.25rem;
 }
 
 .gallery-label-desktop span,
@@ -61,21 +57,27 @@
 }
 
 .gallery-track {
-  height: min(340px, calc(100% - 108px));
   display: flex;
-  align-items: center;
-  padding-left: 1.25rem;
-  padding-right: 1.25rem;
-  will-change: transform;
+  align-items: flex-start;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding: 0.25rem 1.25rem 0.75rem;
+}
+
+.gallery-track::-webkit-scrollbar {
+  display: none;
 }
 
 @media (min-width: 768px) {
   .gallery-track {
     height: 100%;
-    padding-top: 80px;
-    padding-bottom: 80px;
-    padding-left: 6rem;
-    padding-right: 6rem;
+    align-items: center;
+    overflow: visible;
+    scroll-snap-type: none;
+    padding: 80px 6rem;
+    will-change: transform;
   }
 }
 
@@ -112,23 +114,23 @@
 
 @media (max-width: 767px) {
   .gallery-item-link {
-    margin-right: 14px !important;
+    margin-right: 12px !important;
+    align-self: flex-start !important;
+    scroll-snap-align: start;
   }
 
-  .gallery-item-link:nth-child(odd) {
-    align-self: flex-start !important;
+  .gallery-item-link:last-child {
+    margin-right: 0 !important;
   }
 
   .gallery-item-link:nth-child(even) {
-    align-self: flex-end !important;
+    margin-top: 22px;
   }
 
   .gallery-item-frame {
-    width: min(
-      var(--item-w),
-      58vw,
-      calc(200px * (var(--item-ratio)))
-    );
+    width: 78vw;
+    max-width: 340px;
+    aspect-ratio: 4 / 3;
   }
 }
 
@@ -161,7 +163,7 @@
 
 .gallery-scroll-hint {
   position: absolute;
-  bottom: 1.25rem;
+  bottom: 1rem;
   right: 1.25rem;
   z-index: 10;
   display: flex;

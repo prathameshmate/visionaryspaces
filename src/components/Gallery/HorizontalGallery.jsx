@@ -4,6 +4,8 @@ import { GALLERY_ITEMS } from '../../data/projectsData';
 import { GalleryArrowIcon } from '../common/Icons';
 import './HorizontalGallery.css';
 
+const MOBILE_BREAKPOINT = 768;
+
 export function HorizontalGallery() {
   const sectionRef = useRef(null);
   const stickyRef = useRef(null);
@@ -12,13 +14,13 @@ export function HorizontalGallery() {
   const maxScrollRef = useRef(0);
   const scrollRangeRef = useRef(1);
   const stickyTopRef = useRef(0);
-  const [sectionHeight, setSectionHeight] = useState(3200);
+  const [sectionHeight, setSectionHeight] = useState(null);
 
-  const syncScrollPosition = useCallback(() => {
+  const syncDesktopScroll = useCallback(() => {
     const section = sectionRef.current;
     const track = trackRef.current;
     const progressEl = progressRef.current;
-    if (!section || !track) return;
+    if (!section || !track || window.innerWidth < MOBILE_BREAKPOINT) return;
 
     const maxScroll = maxScrollRef.current;
     const scrollRange = scrollRangeRef.current;
@@ -33,13 +35,31 @@ export function HorizontalGallery() {
     }
   }, []);
 
-  useEffect(() => {
-    const measureLayout = () => {
-      const track = trackRef.current;
-      const stickyEl = stickyRef.current;
-      if (!track || !stickyEl) return;
+  const syncMobileScroll = useCallback(() => {
+    const track = trackRef.current;
+    const progressEl = progressRef.current;
+    if (!track || !progressEl || window.innerWidth >= MOBILE_BREAKPOINT) return;
 
+    const maxHorizontal = Math.max(1, track.scrollWidth - track.clientWidth);
+    const ratio = Math.min(1, Math.max(0, track.scrollLeft / maxHorizontal));
+    progressEl.style.width = `${ratio * 100}%`;
+  }, []);
+
+  useEffect(() => {
+    const track = trackRef.current;
+    const stickyEl = stickyRef.current;
+    if (!track || !stickyEl) return undefined;
+
+    const measureLayout = () => {
       const viewportWidth = window.innerWidth;
+
+      if (viewportWidth < MOBILE_BREAKPOINT) {
+        setSectionHeight(null);
+        track.style.transform = '';
+        syncMobileScroll();
+        return;
+      }
+
       const stickyHeight = stickyEl.offsetHeight || window.innerHeight;
       const stickyTop = parseFloat(window.getComputedStyle(stickyEl).top) || 0;
       const maxScroll = Math.max(0, track.scrollWidth - viewportWidth);
@@ -50,30 +70,32 @@ export function HorizontalGallery() {
       maxScrollRef.current = maxScroll;
       scrollRangeRef.current = Math.max(1, scrollRange);
       setSectionHeight(scrollRange + stickyHeight);
-      syncScrollPosition();
+      syncDesktopScroll();
     };
 
     let rafId = null;
-    const onScroll = () => {
-      if (rafId !== null) return;
+    const onWindowScroll = () => {
+      if (window.innerWidth < MOBILE_BREAKPOINT || rafId !== null) return;
       rafId = window.requestAnimationFrame(() => {
         rafId = null;
-        syncScrollPosition();
+        syncDesktopScroll();
       });
     };
 
     measureLayout();
-    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('scroll', onWindowScroll, { passive: true });
     window.addEventListener('resize', measureLayout);
+    track.addEventListener('scroll', syncMobileScroll, { passive: true });
 
     return () => {
-      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('scroll', onWindowScroll);
       window.removeEventListener('resize', measureLayout);
+      track.removeEventListener('scroll', syncMobileScroll);
       if (rafId !== null) {
         window.cancelAnimationFrame(rafId);
       }
     };
-  }, [syncScrollPosition]);
+  }, [syncDesktopScroll, syncMobileScroll]);
 
   return (
     <section
@@ -81,7 +103,7 @@ export function HorizontalGallery() {
       className="gallery-scroll-section"
       aria-label={`Image gallery, ${GALLERY_ITEMS.length} items`}
       role="region"
-      style={{ height: `${sectionHeight}px` }}
+      style={sectionHeight ? { height: `${sectionHeight}px` } : undefined}
     >
       <div ref={stickyRef} className="gallery-sticky-frame">
         <div className="gallery-label-desktop" aria-hidden="true">
