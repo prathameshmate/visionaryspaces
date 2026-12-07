@@ -1,10 +1,15 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { CLIENT_DATA } from '../../data/clientData';
-import { GALLERY_ITEMS } from '../../data/projectsData';
+import { GALLERY_SECTIONS } from '../../data/projectsData';
 import { GalleryArrowIcon } from '../common/Icons';
 import './HorizontalGallery.css';
 
 const MOBILE_BREAKPOINT = 768;
+
+const TOTAL_GALLERY_COUNT = GALLERY_SECTIONS.reduce(
+  (sum, section) => sum + section.items.length,
+  0
+);
 
 export function HorizontalGallery() {
   const sectionRef = useRef(null);
@@ -87,7 +92,13 @@ export function HorizontalGallery() {
     window.addEventListener('resize', measureLayout);
     track.addEventListener('scroll', syncMobileScroll, { passive: true });
 
+    let isMounted = true;
+    document.fonts?.ready.then(() => {
+      if (isMounted) measureLayout();
+    });
+
     return () => {
+      isMounted = false;
       window.removeEventListener('scroll', onWindowScroll);
       window.removeEventListener('resize', measureLayout);
       track.removeEventListener('scroll', syncMobileScroll);
@@ -100,51 +111,81 @@ export function HorizontalGallery() {
   return (
     <section
       ref={sectionRef}
+      id="gallery"
       className="gallery-scroll-section"
-      aria-label={`Image gallery, ${GALLERY_ITEMS.length} items`}
+      aria-label={`Image gallery organized into 4 sections, ${TOTAL_GALLERY_COUNT} items`}
       role="region"
       style={sectionHeight ? { height: `${sectionHeight}px` } : undefined}
     >
       <div ref={stickyRef} className="gallery-sticky-frame">
         <div className="gallery-label-desktop" aria-hidden="true">
-          <span>Selected Work</span>
         </div>
         <div className="gallery-label-mobile">
-          <span>Selected Work</span>
         </div>
 
         <div ref={trackRef} className="gallery-track">
-          {GALLERY_ITEMS.map((item) => (
-            <a
-              key={item.id}
-              href={CLIENT_DATA.social.instagram}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="gallery-item-link"
-              style={{
-                marginRight: `${item.marginRight}px`,
-                alignSelf: item.alignSelf,
-              }}
-              aria-label={`${item.alt} — View on Instagram`}
+          {GALLERY_SECTIONS.map((section) => (
+            <div
+              key={section.id}
+              className="gallery-section-group"
+              aria-labelledby={`gallery-heading-${section.id}`}
             >
-              <div
-                className="gallery-item-frame"
-                style={{
-                  '--item-w': `${item.width}px`,
-                  '--item-h': `${item.height}px`,
-                  '--item-ratio': `${item.naturalWidth} / ${item.naturalHeight}`,
-                }}
-              >
-                <img
-                  src={item.image}
-                  alt={item.alt}
-                  width={item.naturalWidth}
-                  height={item.naturalHeight}
-                  loading="eager"
-                  className="gallery-item-image"
-                />
+              <div className="gallery-section-spine">
+                <span className="gallery-section-line" aria-hidden="true" />
+                <div className="gallery-section-spine-copy">
+                  <span className="gallery-section-index">{section.number}</span>
+                  <h2
+                    id={`gallery-heading-${section.id}`}
+                    className="gallery-section-heading"
+                  >
+                    {section.heading}
+                  </h2>
+                </div>
               </div>
-            </a>
+
+              <div className="gallery-section-body">
+                <div className="gallery-section-top">
+                  <span className="gallery-section-category">
+                    {section.category}
+                  </span>
+                </div>
+
+                <div className="gallery-section-items">
+                  {section.items.map((item) => (
+                    <a
+                      key={item.id}
+                      href={CLIENT_DATA.social.instagram}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="gallery-item-link"
+                      style={{
+                        marginRight: `${item.marginRight}px`,
+                        alignSelf: item.alignSelf,
+                      }}
+                      aria-label={`${item.alt} (${section.heading}) — View on Instagram`}
+                    >
+                      <div
+                        className="gallery-item-frame"
+                        style={{
+                          '--item-w': `${item.width}px`,
+                          '--item-h': `${item.height}px`,
+                          '--item-ratio': `${item.naturalWidth} / ${item.naturalHeight}`,
+                        }}
+                      >
+                        <img
+                          src={item.image}
+                          alt={item.alt}
+                          width={item.naturalWidth}
+                          height={item.naturalHeight}
+                          loading="eager"
+                          className="gallery-item-image"
+                        />
+                      </div>
+                    </a>
+                  ))}
+                </div>
+              </div>
+            </div>
           ))}
         </div>
 
