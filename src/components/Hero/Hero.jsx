@@ -1,10 +1,142 @@
+import { useEffect, useState } from 'react';
 import { CLIENT_DATA } from '../../data/clientData';
 import { ArrowRightIcon } from '../common/Icons';
 import './Hero.css';
 
+const COMPACT_LAYOUT = {
+  viewBox: '0 0 580 468',
+  left: 64,
+  col1Right: 154,
+  centerLeft: 278,
+  center: 290,
+  centerRight: 302,
+  colRightStart: 426,
+  right: 516,
+  top: 14,
+  r1Base: 98,
+  r1Band: 116,
+  r2Top: 168,
+  r2Base: 232,
+  r2Band: 250,
+  r3Top: 282,
+  r3Base: 342,
+  bottomGrid: 406,
+  bottom: 460,
+  extLeft: 36,
+  extRight1: 538,
+  extRight3: 554,
+  clip1X: 488,
+  clip1W: 28,
+  clip3W: 32,
+  tickLeftC: 36,
+  tickLeftA: 42,
+  tickTopAX: 178,
+  d1End: 274,
+  d2Start: 306,
+  c3Start: 156,
+  c3End: 184,
+  rightATop: 274,
+  rightAX: 554,
+  dimTopAX: 186,
+  dimLeftCX: 23,
+  dimLeftAX: 27,
+  dimRightBX: 546,
+  dimRightAX: 560,
+  pX: 68,
+  pY: 78,
+  o1X: 460,
+  o1Y: 96,
+  rX: 66,
+  r2Y: 230,
+  fX: 432,
+  o3LeftX: 38,
+  lX: 212,
+  iX: 358,
+  o3RightX: 490,
+  r3Y: 340,
+  microTopY: 112,
+  microMidY: 246,
+  microBotY: 354,
+  sigX: 310,
+  sigStartY: 418,
+  sigStep: 12,
+};
+
+const WIDE_LAYOUT = {
+  viewBox: '0 0 860 448',
+  left: 64,
+  col1Right: 186,
+  centerLeft: 416,
+  center: 430,
+  centerRight: 444,
+  colRightStart: 674,
+  right: 796,
+  top: 14,
+  r1Base: 96,
+  r1Band: 114,
+  r2Top: 164,
+  r2Base: 226,
+  r2Band: 244,
+  r3Top: 274,
+  r3Base: 334,
+  bottomGrid: 394,
+  bottom: 444,
+  extLeft: 36,
+  extRight1: 818,
+  extRight3: 834,
+  clip1X: 768,
+  clip1W: 28,
+  clip3W: 32,
+  tickLeftC: 36,
+  tickLeftA: 42,
+  tickTopAX: 210,
+  d1End: 412,
+  d2Start: 448,
+  c3Start: 188,
+  c3End: 216,
+  rightATop: 266,
+  rightAX: 834,
+  dimTopAX: 218,
+  dimLeftCX: 23,
+  dimLeftAX: 27,
+  dimRightBX: 826,
+  dimRightAX: 840,
+  pX: 74,
+  pY: 76,
+  o1X: 740,
+  o1Y: 94,
+  rX: 72,
+  r2Y: 224,
+  fX: 682,
+  o3LeftX: 38,
+  lX: 292,
+  iX: 548,
+  o3RightX: 770,
+  r3Y: 332,
+  microTopY: 110,
+  microMidY: 240,
+  microBotY: 346,
+  sigX: 454,
+  sigStartY: 406,
+  sigStep: 11,
+};
+
 export function Hero() {
   const { hero } = CLIENT_DATA;
   const { posterLines } = hero;
+  const [isWide, setIsWide] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth >= 1024 : true
+  );
+
+  useEffect(() => {
+    const onResize = () => {
+      setIsWide(window.innerWidth >= 1024);
+    };
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
+
+  const L = isWide ? WIDE_LAYOUT : COMPACT_LAYOUT;
 
   return (
     <section id="hero" className="hero-section">
@@ -19,19 +151,24 @@ export function Hero() {
           <div
             className="hero-poster-wrap"
             role="img"
-            aria-label="Typographic design spelling portfolio: design is so simple, that is why, it is so complicated. Pranali Mate, architect, selected works"
+            aria-label="Typographic design spelling portfolio: design is so simple, that is why, it is so complicated. Pranali Mate, architect, selected works, visionary spaces."
           >
             <svg
-              viewBox="0 0 580 468"
+              viewBox={L.viewBox}
               className="hero-poster-svg"
               xmlns="http://www.w3.org/2000/svg"
             >
               <defs>
                 <clipPath id="clip-row1-o">
-                  <rect x="488" y="10" width="28" height="100" />
+                  <rect x={L.clip1X} y="10" width={L.clip1W} height="100" />
                 </clipPath>
                 <clipPath id="clip-row3-o">
-                  <rect x="516" y="265" width="32" height="95" />
+                  <rect
+                    x={L.right}
+                    y={L.rightATop - 10}
+                    width={L.clip3W}
+                    height="95"
+                  />
                 </clipPath>
               </defs>
 
@@ -43,23 +180,23 @@ export function Hero() {
                 strokeDasharray="1.6 2.4"
                 fill="none"
               >
-                <line x1="64" y1="14" x2="64" y2="460" />
-                <line x1="154" y1="14" x2="154" y2="460" />
-                <line x1="278" y1="14" x2="278" y2="460" />
-                <line x1="302" y1="14" x2="302" y2="460" />
-                <line x1="426" y1="14" x2="426" y2="460" />
-                <line x1="516" y1="14" x2="516" y2="460" />
+                <line x1={L.left} y1={L.top} x2={L.left} y2={L.bottom} />
+                <line x1={L.col1Right} y1={L.top} x2={L.col1Right} y2={L.bottom} />
+                <line x1={L.centerLeft} y1={L.top} x2={L.centerLeft} y2={L.bottom} />
+                <line x1={L.centerRight} y1={L.top} x2={L.centerRight} y2={L.bottom} />
+                <line x1={L.colRightStart} y1={L.top} x2={L.colRightStart} y2={L.bottom} />
+                <line x1={L.right} y1={L.top} x2={L.right} y2={L.bottom} />
 
-                <line x1="64" y1="14" x2="516" y2="14" />
-                <line x1="36" y1="98" x2="538" y2="98" />
-                <line x1="64" y1="116" x2="538" y2="116" />
-                <line x1="36" y1="168" x2="516" y2="168" />
-                <line x1="36" y1="232" x2="538" y2="232" />
-                <line x1="64" y1="250" x2="538" y2="250" />
-                <line x1="36" y1="282" x2="554" y2="282" />
-                <line x1="36" y1="342" x2="554" y2="342" />
-                <line x1="36" y1="406" x2="516" y2="406" />
-                <line x1="64" y1="460" x2="516" y2="460" />
+                <line x1={L.left} y1={L.top} x2={L.right} y2={L.top} />
+                <line x1={L.extLeft} y1={L.r1Base} x2={L.extRight1} y2={L.r1Base} />
+                <line x1={L.left} y1={L.r1Band} x2={L.extRight1} y2={L.r1Band} />
+                <line x1={L.extLeft} y1={L.r2Top} x2={L.right} y2={L.r2Top} />
+                <line x1={L.extLeft} y1={L.r2Base} x2={L.extRight1} y2={L.r2Base} />
+                <line x1={L.left} y1={L.r2Band} x2={L.extRight1} y2={L.r2Band} />
+                <line x1={L.extLeft} y1={L.r3Top} x2={L.extRight3} y2={L.r3Top} />
+                <line x1={L.extLeft} y1={L.r3Base} x2={L.extRight3} y2={L.r3Base} />
+                <line x1={L.extLeft} y1={L.bottomGrid} x2={L.right} y2={L.bottomGrid} />
+                <line x1={L.left} y1={L.bottom} x2={L.right} y2={L.bottom} />
               </g>
 
               {/* Architectural dimension ticks */}
@@ -69,123 +206,111 @@ export function Hero() {
                 strokeWidth="0.75"
                 fill="none"
               >
-                {/* Top A */}
-                <line x1="178" y1="14" x2="178" y2="98" />
-                <line x1="173" y1="14" x2="183" y2="14" />
-                <line x1="173" y1="98" x2="183" y2="98" />
+                <line x1={L.tickTopAX} y1={L.top} x2={L.tickTopAX} y2={L.r1Base} />
+                <line x1={L.tickTopAX - 5} y1={L.top} x2={L.tickTopAX + 5} y2={L.top} />
+                <line x1={L.tickTopAX - 5} y1={L.r1Base} x2={L.tickTopAX + 5} y2={L.r1Base} />
 
-                {/* Left C (Row 1 -> Band 1) */}
-                <line x1="36" y1="98" x2="36" y2="116" />
-                <line x1="31" y1="98" x2="41" y2="98" />
-                <line x1="31" y1="116" x2="41" y2="116" />
+                <line x1={L.tickLeftC} y1={L.r1Base} x2={L.tickLeftC} y2={L.r1Band} />
+                <line x1={L.tickLeftC - 5} y1={L.r1Base} x2={L.tickLeftC + 5} y2={L.r1Base} />
+                <line x1={L.tickLeftC - 5} y1={L.r1Band} x2={L.tickLeftC + 5} y2={L.r1Band} />
 
-                {/* Right B (Row 1 -> Band 1) */}
-                <line x1="538" y1="98" x2="538" y2="120" />
-                <line x1="533" y1="98" x2="543" y2="98" />
-                <line x1="533" y1="120" x2="543" y2="120" />
+                <line x1={L.extRight1} y1={L.r1Base} x2={L.extRight1} y2={L.r1Band + 4} />
+                <line x1={L.extRight1 - 5} y1={L.r1Base} x2={L.extRight1 + 5} y2={L.r1Base} />
+                <line x1={L.extRight1 - 5} y1={L.r1Band + 4} x2={L.extRight1 + 5} y2={L.r1Band + 4} />
 
-                {/* Left A (Row 1 -> Row 2) */}
-                <line x1="42" y1="98" x2="42" y2="168" />
-                <line x1="37" y1="98" x2="47" y2="98" />
-                <line x1="37" y1="168" x2="47" y2="168" />
+                <line x1={L.tickLeftA} y1={L.r1Base} x2={L.tickLeftA} y2={L.r2Top} />
+                <line x1={L.tickLeftA - 5} y1={L.r1Base} x2={L.tickLeftA + 5} y2={L.r1Base} />
+                <line x1={L.tickLeftA - 5} y1={L.r2Top} x2={L.tickLeftA + 5} y2={L.r2Top} />
 
-                {/* Horizontal D left & D right above Row 2 */}
-                <line x1="154" y1="154" x2="274" y2="154" />
-                <line x1="154" y1="149" x2="154" y2="159" />
-                <line x1="274" y1="149" x2="274" y2="159" />
+                <line x1={L.col1Right} y1={L.r2Top - 14} x2={L.d1End} y2={L.r2Top - 14} />
+                <line x1={L.col1Right} y1={L.r2Top - 19} x2={L.col1Right} y2={L.r2Top - 9} />
+                <line x1={L.d1End} y1={L.r2Top - 19} x2={L.d1End} y2={L.r2Top - 9} />
 
-                <line x1="306" y1="154" x2="426" y2="154" />
-                <line x1="306" y1="149" x2="306" y2="159" />
-                <line x1="426" y1="149" x2="426" y2="159" />
+                <line x1={L.d2Start} y1={L.r2Top - 14} x2={L.colRightStart} y2={L.r2Top - 14} />
+                <line x1={L.d2Start} y1={L.r2Top - 19} x2={L.d2Start} y2={L.r2Top - 9} />
+                <line x1={L.colRightStart} y1={L.r2Top - 19} x2={L.colRightStart} y2={L.r2Top - 9} />
 
-                {/* Left C (Row 2 -> Band 2) */}
-                <line x1="36" y1="232" x2="36" y2="250" />
-                <line x1="31" y1="232" x2="41" y2="232" />
-                <line x1="31" y1="250" x2="41" y2="250" />
+                <line x1={L.tickLeftC} y1={L.r2Base} x2={L.tickLeftC} y2={L.r2Band} />
+                <line x1={L.tickLeftC - 5} y1={L.r2Base} x2={L.tickLeftC + 5} y2={L.r2Base} />
+                <line x1={L.tickLeftC - 5} y1={L.r2Band} x2={L.tickLeftC + 5} y2={L.r2Band} />
 
-                {/* Right B (Row 2 -> Band 2) */}
-                <line x1="538" y1="232" x2="538" y2="254" />
-                <line x1="533" y1="232" x2="543" y2="232" />
-                <line x1="533" y1="254" x2="543" y2="254" />
+                <line x1={L.extRight1} y1={L.r2Base} x2={L.extRight1} y2={L.r2Band + 4} />
+                <line x1={L.extRight1 - 5} y1={L.r2Base} x2={L.extRight1 + 5} y2={L.r2Base} />
+                <line x1={L.extRight1 - 5} y1={L.r2Band + 4} x2={L.extRight1 + 5} y2={L.r2Band + 4} />
 
-                {/* Left A (Row 2 -> Row 3) */}
-                <line x1="42" y1="232" x2="42" y2="302" />
-                <line x1="37" y1="232" x2="47" y2="232" />
-                <line x1="37" y1="302" x2="47" y2="302" />
+                <line x1={L.tickLeftA} y1={L.r2Base} x2={L.tickLeftA} y2={L.r2Base + 70} />
+                <line x1={L.tickLeftA - 5} y1={L.r2Base} x2={L.tickLeftA + 5} y2={L.r2Base} />
+                <line x1={L.tickLeftA - 5} y1={L.r2Base + 70} x2={L.tickLeftA + 5} y2={L.r2Base + 70} />
 
-                {/* Right A (Row 3 clipped o height) */}
-                <line x1="554" y1="274" x2="554" y2="342" />
-                <line x1="549" y1="274" x2="559" y2="274" />
-                <line x1="549" y1="342" x2="559" y2="342" />
+                <line x1={L.rightAX} y1={L.rightATop} x2={L.rightAX} y2={L.r3Base} />
+                <line x1={L.rightAX - 5} y1={L.rightATop} x2={L.rightAX + 5} y2={L.rightATop} />
+                <line x1={L.rightAX - 5} y1={L.r3Base} x2={L.rightAX + 5} y2={L.r3Base} />
 
-                {/* Small horizontal C below Row 3 left */}
-                <line x1="156" y1="358" x2="184" y2="358" />
-                <line x1="156" y1="353" x2="156" y2="363" />
-                <line x1="184" y1="353" x2="184" y2="363" />
+                <line x1={L.c3Start} y1={L.r3Base + 16} x2={L.c3End} y2={L.r3Base + 16} />
+                <line x1={L.c3Start} y1={L.r3Base + 11} x2={L.c3Start} y2={L.r3Base + 21} />
+                <line x1={L.c3End} y1={L.r3Base + 11} x2={L.c3End} y2={L.r3Base + 21} />
 
-                {/* Left A (Row 3 -> Bottom) */}
-                <line x1="42" y1="342" x2="42" y2="406" />
-                <line x1="37" y1="342" x2="47" y2="342" />
-                <line x1="37" y1="406" x2="47" y2="406" />
+                <line x1={L.tickLeftA} y1={L.r3Base} x2={L.tickLeftA} y2={L.bottomGrid} />
+                <line x1={L.tickLeftA - 5} y1={L.r3Base} x2={L.tickLeftA + 5} y2={L.r3Base} />
+                <line x1={L.tickLeftA - 5} y1={L.bottomGrid} x2={L.tickLeftA + 5} y2={L.bottomGrid} />
 
-                {/* Horizontal C above bottom signature */}
-                <line x1="278" y1="406" x2="302" y2="406" />
-                <line x1="278" y1="401" x2="278" y2="411" />
-                <line x1="302" y1="401" x2="302" y2="411" />
+                <line x1={L.centerLeft} y1={L.bottomGrid} x2={L.centerRight} y2={L.bottomGrid} />
+                <line x1={L.centerLeft} y1={L.bottomGrid - 5} x2={L.centerLeft} y2={L.bottomGrid + 5} />
+                <line x1={L.centerRight} y1={L.bottomGrid - 5} x2={L.centerRight} y2={L.bottomGrid + 5} />
               </g>
 
               {/* Dimension labels */}
               <g className="poster-dim-label" fill="#1a1a1a">
-                <text x="186" y="60">A</text>
-                <text x="23" y="110">C</text>
-                <text x="546" y="112">B</text>
-                <text x="27" y="138">A</text>
-                <text x="214" y="147" textAnchor="middle">D</text>
-                <text x="290" y="137" textAnchor="middle">C</text>
-                <text x="366" y="147" textAnchor="middle">D</text>
-                <text x="23" y="244">C</text>
-                <text x="546" y="246">B</text>
-                <text x="27" y="272">A</text>
-                <text x="560" y="311">A</text>
-                <text x="170" y="372" textAnchor="middle">C</text>
-                <text x="27" y="378">A</text>
-                <text x="290" y="395" textAnchor="middle">C</text>
+                <text x={L.dimTopAX} y="58">A</text>
+                <text x={L.dimLeftCX} y={L.r1Base + 12}>C</text>
+                <text x={L.dimRightBX} y={L.r1Base + 14}>B</text>
+                <text x={L.dimLeftAX} y={L.r1Base + 40}>A</text>
+                <text x={(L.col1Right + L.d1End) / 2} y={L.r2Top - 21} textAnchor="middle">D</text>
+                <text x={L.center} y={L.r2Top - 31} textAnchor="middle">C</text>
+                <text x={(L.d2Start + L.colRightStart) / 2} y={L.r2Top - 21} textAnchor="middle">D</text>
+                <text x={L.dimLeftCX} y={L.r2Base + 12}>C</text>
+                <text x={L.dimRightBX} y={L.r2Base + 14}>B</text>
+                <text x={L.dimLeftAX} y={L.r2Base + 40}>A</text>
+                <text x={L.dimRightAX} y={(L.rightATop + L.r3Base) / 2 + 3}>A</text>
+                <text x={(L.c3Start + L.c3End) / 2} y={L.r3Base + 30} textAnchor="middle">C</text>
+                <text x={L.dimLeftAX} y={(L.r3Base + L.bottomGrid) / 2 + 4}>A</text>
+                <text x={L.center} y={L.bottomGrid - 11} textAnchor="middle">C</text>
               </g>
 
               {/* Black typographic glyphs spelling "p o r t f o l i o" */}
               <g className="poster-glyph" fill="#1a1a1a">
-                <text x="68" y="78">p</text>
-                <text x="460" y="96" clipPath="url(#clip-row1-o)">
+                <text x={L.pX} y={L.pY}>p</text>
+                <text x={L.o1X} y={L.o1Y} clipPath="url(#clip-row1-o)">
                   o
                 </text>
 
-                <text x="66" y="230">r</text>
-                <text x="290" y="230" textAnchor="middle">
+                <text x={L.rX} y={L.r2Y}>r</text>
+                <text x={L.center} y={L.r2Y} textAnchor="middle">
                   t
                 </text>
-                <text x="432" y="230">f</text>
+                <text x={L.fX} y={L.r2Y}>f</text>
 
-                <text x="38" y="340">o</text>
-                <text x="212" y="340">l</text>
-                <text x="358" y="340">i</text>
-                <text x="490" y="340" clipPath="url(#clip-row3-o)">
+                <text x={L.o3LeftX} y={L.r3Y}>o</text>
+                <text x={L.lX} y={L.r3Y}>l</text>
+                <text x={L.iX} y={L.r3Y}>i</text>
+                <text x={L.o3RightX} y={L.r3Y} clipPath="url(#clip-row3-o)">
                   o
                 </text>
               </g>
 
               {/* Micro phrases */}
               <g className="poster-micro-copy" fill="#1a1a1a">
-                <text x="68" y="112">{posterLines.top}</text>
-                <text x="290" y="246" textAnchor="middle">
+                <text x={L.pX} y={L.microTopY}>{posterLines.top}</text>
+                <text x={L.center} y={L.microMidY} textAnchor="middle">
                   {posterLines.middle}
                 </text>
-                <text x="212" y="354">{posterLines.bottom}</text>
+                <text x={L.lX} y={L.microBotY}>{posterLines.bottom}</text>
               </g>
 
               {/* Bottom-right signature */}
               <g className="poster-signature" fill="#1a1a1a">
                 {posterLines.signature.map((line, index) => (
-                  <text key={line} x="310" y={418 + index * 12}>
+                  <text key={line} x={L.sigX} y={L.sigStartY + index * L.sigStep}>
                     {line}
                   </text>
                 ))}

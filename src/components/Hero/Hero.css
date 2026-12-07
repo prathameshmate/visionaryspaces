@@ -80,6 +80,13 @@
   }
 }
 
+@media (min-width: 1024px) {
+  .hero-poster-wrap {
+    width: min(100%, calc((100dvh - 13rem) * 1.92));
+    max-width: 1280px;
+  }
+}
+
 .hero-poster-svg {
   width: 100%;
   height: auto;
