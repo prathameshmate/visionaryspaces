@@ -30,7 +30,7 @@ function makeGalleryItem(
 export const GALLERY_ITEMS = [
   makeGalleryItem(
     1,
-    'Shilp Twin Towers - Final - SKILLHOUSE (16).jpg.webp',
+    'shilp-twin-towers-twilight.webp',
     4800,
     6000,
     'Shilp Twin Tower twilight lattice elevation',
@@ -39,7 +39,7 @@ export const GALLERY_ITEMS = [
   ),
   makeGalleryItem(
     2,
-    '1.webp',
+    'suma-shilp-dusk-aerial.webp',
     2750,
     1536,
     'Suma Shilp aerial dusk perspective',
@@ -48,7 +48,7 @@ export const GALLERY_ITEMS = [
   ),
   makeGalleryItem(
     3,
-    'Final_Render-cam-3.jpg.webp',
+    'shivalik-curv-golden-hour.webp',
     5000,
     3750,
     'Shivalik Curv golden hour facade render',
@@ -57,37 +57,37 @@ export const GALLERY_ITEMS = [
   ),
   makeGalleryItem(
     4,
-    '2.webp',
+    'suma-shilp-overcast-elevation.webp',
     2750,
     1536,
-    'Suma Shilp frontal twilight elevation',
+    'Suma Shilp frontal overcast elevation with twilight glow',
     40,
     'center'
   ),
   makeGalleryItem(
     5,
-    '3-1.webp',
+    'suma-shilp-monsoon-daylight.webp',
     2754,
     1536,
-    'Suma Shilp misty morning massing render',
+    'Suma Shilp misty monsoon daylight massing render',
     44,
     'flex-start'
   ),
   makeGalleryItem(
     6,
-    '3-2.webp',
+    'suma-shilp-blue-hour.webp',
     2754,
     1536,
-    'Suma Shilp dusk street perspective',
+    'Suma Shilp blue hour street perspective',
     44,
     'flex-end'
   ),
   makeGalleryItem(
     7,
-    '4.webp',
+    'suma-shilp-axial-daylight.webp',
     2750,
     1536,
-    'Suma Shilp symmetrical daylight elevation',
+    'Suma Shilp axial daylight elevation',
     48,
     'center'
   ),
@@ -102,7 +102,7 @@ export const GALLERY_SECTIONS = [
     items: [
       makeGalleryItem(
         's1-1',
-        'section1/47d8650e-c4e3-4547-bea7-6acc2f67bb70-5.jpg.webp',
+        'section1/freelance-living-dining-fluted-wood.webp',
         2000,
         1125,
         'Freelancing living and dining interior with fluted wood wall',
@@ -111,7 +111,7 @@ export const GALLERY_SECTIONS = [
       ),
       makeGalleryItem(
         's1-2',
-        'section1/47d8650e-c4e3-4547-bea7-6acc2f67bb70-9.jpg.webp',
+        'section1/freelance-blush-oak-kitchen.webp',
         2000,
         1125,
         'Freelancing pastel blush and oak modular galley kitchen',
@@ -120,7 +120,7 @@ export const GALLERY_SECTIONS = [
       ),
       makeGalleryItem(
         's1-3',
-        'section1/47d8650e-c4e3-4547-bea7-6acc2f67bb70-14.jpg.webp',
+        'section1/freelance-sage-bedroom-vanity.webp',
         2000,
         1125,
         'Freelancing sage wardrobe bedroom suite with semicircular mirror',
@@ -129,7 +129,7 @@ export const GALLERY_SECTIONS = [
       ),
       makeGalleryItem(
         's1-4',
-        'section1/47d8650e-c4e3-4547-bea7-6acc2f67bb70-20.jpg.webp',
+        'section1/freelance-bedroom-triptych-study.webp',
         2000,
         1125,
         'Freelancing bedroom triptych wall art and compact backlit study',
@@ -146,7 +146,7 @@ export const GALLERY_SECTIONS = [
     items: [
       makeGalleryItem(
         's2-1',
-        'section2/K1.webp',
+        'section2/internship-sage-kitchen-breakfast-bar.webp',
         960,
         540,
         'Internship open-plan sage green and timber kitchen counter',
@@ -155,7 +155,7 @@ export const GALLERY_SECTIONS = [
       ),
       makeGalleryItem(
         's2-2',
-        'section2/L1.webp',
+        'section2/internship-living-geometric-wall.webp',
         960,
         540,
         'Internship living room with geometric white wall relief',
@@ -164,7 +164,7 @@ export const GALLERY_SECTIONS = [
       ),
       makeGalleryItem(
         's2-3',
-        'section2/M4.webp',
+        'section2/internship-bedroom-vanity-study.webp',
         960,
         540,
         'Internship compact bedroom with integrated study and vanity mirror',
@@ -176,12 +176,12 @@ export const GALLERY_SECTIONS = [
   {
     id: 'just-do',
     number: '03',
-    category: '',
+    category: 'Just Do',
     heading: 'Remarkable Design Jury',
     items: [
       makeGalleryItem(
         's3-1',
-        'Shilp Twin Towers - Final - SKILLHOUSE (16).jpg.webp',
+        'shilp-twin-towers-twilight.webp',
         4800,
         6000,
         'Shilp Twin Tower twilight lattice elevation',
@@ -190,7 +190,7 @@ export const GALLERY_SECTIONS = [
       ),
       makeGalleryItem(
         's3-2',
-        'Final_Render-cam-3.jpg.webp',
+        'shivalik-curv-golden-hour.webp',
         5000,
         3750,
         'Shivalik Curv golden hour facade render',
@@ -199,7 +199,7 @@ export const GALLERY_SECTIONS = [
       ),
       makeGalleryItem(
         's3-3',
-        '1.webp',
+        'suma-shilp-dusk-aerial.webp',
         2750,
         1536,
         'Suma Shilp aerial dusk perspective',
@@ -216,37 +216,37 @@ export const GALLERY_SECTIONS = [
     items: [
       makeGalleryItem(
         's4-1',
-        '2.webp',
+        'suma-shilp-overcast-elevation.webp',
         2750,
         1536,
-        'Suma Shilp frontal twilight elevation',
+        'Suma Shilp frontal overcast elevation with twilight glow',
         40,
         'flex-start'
       ),
       makeGalleryItem(
         's4-2',
-        '3-1.webp',
+        'suma-shilp-monsoon-daylight.webp',
         2754,
         1536,
-        'Suma Shilp misty morning massing render',
+        'Suma Shilp misty monsoon daylight massing render',
         42,
         'center'
       ),
       makeGalleryItem(
         's4-3',
-        '3-2.webp',
+        'suma-shilp-blue-hour.webp',
         2754,
         1536,
-        'Suma Shilp dusk street perspective',
+        'Suma Shilp blue hour street perspective',
         42,
         'flex-end'
       ),
       makeGalleryItem(
         's4-4',
-        '4.webp',
+        'suma-shilp-axial-daylight.webp',
         2750,
         1536,
-        'Suma Shilp symmetrical daylight elevation',
+        'Suma Shilp axial daylight elevation',
         48,
         'center'
       ),
@@ -262,7 +262,7 @@ export const FEATURED_PROJECTS = [
     href: 'https://drive.google.com/file/d/1GobYMo9ef-xJhY8aw8A6qIEoNFUiakGV/view?usp=sharing',
     aspectRatio: '4 / 5',
     objectPosition: 'center',
-    image: assetUrl('Shilp Twin Towers - Final - SKILLHOUSE (16).jpg.webp'),
+    image: assetUrl('shilp-twin-towers-twilight.webp'),
     alt: 'SHILP TWIN TOWER exterior architectural render',
     delay: 0,
   },
@@ -273,7 +273,7 @@ export const FEATURED_PROJECTS = [
     href: 'https://drive.google.com/file/d/1UxRaMoFkjcJjbS5mRTvJcRpD9n4lxMqY/view?usp=sharing',
     aspectRatio: '16 / 10',
     objectPosition: 'center',
-    image: assetUrl('1.webp'),
+    image: assetUrl('suma-shilp-dusk-aerial.webp'),
     alt: 'SUMA SHILP architectural facade render',
     delay: 100,
   },
@@ -284,7 +284,7 @@ export const FEATURED_PROJECTS = [
     href: 'https://drive.google.com/file/d/1yuht9yE8_L_5J2laoGVUWRxDV3CrhNMY/view?usp=sharing',
     aspectRatio: '16 / 10',
     objectPosition: 'center',
-    image: assetUrl('Final_Render-cam-3.jpg.webp'),
+    image: assetUrl('shivalik-curv-golden-hour.webp'),
     alt: 'SHIVALIK CURV golden hour tower render',
     delay: 200,
   },
