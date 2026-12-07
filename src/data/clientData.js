@@ -8,8 +8,7 @@ const LINKEDIN_URL =
 const EMAIL_ADDRESS = 'matepranali9@gmail.com';
 
 export const CLIENT_DATA = {
-  brandName: 'VisionarySpaces',
-  clientName: 'Pranali Mate',
+  clientName: 'Architect Pranali Mate',
   roleTitle: 'The Designer',
   email: EMAIL_ADDRESS,
   social: {
@@ -29,12 +28,21 @@ export const CLIENT_DATA = {
     { label: 'Contact', href: '#contact' },
   ],
   hero: {
-    eyebrow: 'Architect Pranali Mate',
-    headingSmall: 'Architecture',
-    headingLarge: 'Portfolio',
-    subtitle: 'From concept to construction.',
-    ctaLabel: 'View Selected Projects',
+    eyebrow: 'Architecture',
+    heading: 'Architecture Portfolio',
+    subtitle: 'From Concept to Construction',
+    ctaLabel: 'View Selected Work',
     ctaHref: '#work',
+    posterLines: {
+      top: 'design is so simple.',
+      middle: 'that is why',
+      bottom: 'it is so complicated.',
+      signature: [
+        'pranali mate',
+        'architect',
+        'selected works',
+      ],
+    },
   },
   about: {
     eyebrow: 'About Me',
