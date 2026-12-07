@@ -30,20 +30,11 @@ export const CLIENT_DATA = {
   ],
   hero: {
     eyebrow: 'Architect Pranali Mate',
-    heading: 'Architecture Portfolio',
-    subtitle: '',
+    headingSmall: 'Architecture',
+    headingLarge: 'Portfolio',
+    subtitle: 'From concept to construction.',
     ctaLabel: 'View Selected Projects',
     ctaHref: '#work',
-    posterLines: {
-      top: 'design is so simple.',
-      middle: 'that is why',
-      bottom: 'it is so complicated.',
-      signature: [
-        'From concept',
-        'to',
-        'construction',
-      ],
-    },
   },
   about: {
     eyebrow: 'About Me',
