@@ -397,7 +397,7 @@ export const FEATURED_PROJECTS = [
   },
   {
     id: 'volkswagen-ev-headquarters',
-    title: 'VOLKSWAGEN EV HEADQUARTERS- ARCHITECTURE THESIS',
+    title: 'VOLKSWAGEN EV HEADQUARTERS - ARCHITECTURE THESIS',
     category: 'Architecture Thesis',
     href: null,
     aspectRatio: '16 / 10',

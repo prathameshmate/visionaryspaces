@@ -84,6 +84,8 @@ export function HorizontalGallery() {
   const sectionRef = useRef(null);
   const stickyRef = useRef(null);
   const trackRef = useRef(null);
+  const navRef = useRef(null);
+  const pillRefs = useRef([]);
   const groupRefs = useRef([]);
   const sectionOffsetsRef = useRef([]);
   const maxScrollRef = useRef(0);
@@ -95,15 +97,34 @@ export function HorizontalGallery() {
   const [canStepPrev, setCanStepPrev] = useState(false);
   const [canStepNext, setCanStepNext] = useState(true);
 
+  useEffect(() => {
+    const nav = navRef.current;
+    const activePill = pillRefs.current[activeIndex];
+    if (!nav || !activePill || nav.scrollWidth <= nav.clientWidth) return;
+
+    const targetLeft =
+      activePill.offsetLeft -
+      nav.clientWidth / 2 +
+      activePill.offsetWidth / 2;
+    nav.scrollTo({
+      left: Math.max(0, targetLeft),
+      behavior: 'smooth',
+    });
+  }, [activeIndex]);
+
   const updateActiveChapter = useCallback(
     (currentHorizontalOffset, maxScroll) => {
       const offsets = sectionOffsetsRef.current;
       if (offsets.length > 0) {
-        const triggerOffset = currentHorizontalOffset + 160;
         let matched = 0;
-        for (let i = 0; i < offsets.length; i += 1) {
-          if (triggerOffset >= offsets[i]) {
-            matched = i;
+        if (maxScroll > 16 && currentHorizontalOffset >= maxScroll - 24) {
+          matched = offsets.length - 1;
+        } else {
+          const triggerOffset = currentHorizontalOffset + 160;
+          for (let i = 0; i < offsets.length; i += 1) {
+            if (triggerOffset >= offsets[i]) {
+              matched = i;
+            }
           }
         }
         setActiveIndex((prev) => (prev === matched ? prev : matched));
@@ -288,12 +309,19 @@ export function HorizontalGallery() {
     >
       <div ref={stickyRef} className="gallery-sticky-frame">
         <div className="gallery-topbar">
-          <nav className="gallery-topbar-nav" aria-label="Gallery chapters">
+          <nav
+            ref={navRef}
+            className="gallery-topbar-nav"
+            aria-label="Gallery chapters"
+          >
             {GALLERY_SECTIONS.map((section, idx) => {
               const isActive = idx === activeIndex;
               return (
                 <button
                   key={section.id}
+                  ref={(node) => {
+                    pillRefs.current[idx] = node;
+                  }}
                   type="button"
                   onClick={() => jumpToChapter(idx)}
                   className={`gallery-chapter-pill${isActive ? ' is-active' : ''}`}

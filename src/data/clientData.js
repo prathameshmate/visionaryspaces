@@ -57,7 +57,7 @@ export const CLIENT_DATA = {
         after: '',
       },
       {
-        text: 'I enjoy every stage of a project, from the first concept sketch to technical coordination and on-site decisions. My experience spans residential, commercial, industrial, and high-rise projects, including design development, BIM, construction documentation, facade coordination, consultant coordination, and project execution.',
+        text: 'I enjoy every stage of a project, from the first concept sketch to technical coordination and on-site decisions. My experience spans residential, commercial, industrial, and high-rise projects, including design development, BIM, construction documentation, façade coordination, consultant coordination, and project execution.',
       },
       {
         before:
@@ -130,7 +130,7 @@ export const CLIENT_DATA = {
   },
   footer: {
     tagline:
-      'Designer crafting distinctive identities and spaces with intention and restraint.',
+      'Architect crafting purposeful spaces with clarity and restraint.',
     copyright: `© ${new Date().getFullYear()} Pranali Mate. All rights reserved.`,
   },
 };
