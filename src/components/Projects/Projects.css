@@ -40,6 +40,18 @@
   display: block;
 }
 
+.project-card--static {
+  cursor: default;
+}
+
+.project-card--static:hover .project-card-title {
+  opacity: 1;
+}
+
+.project-card--static:hover .project-card-overlay {
+  background-color: hsla(0, 0%, 10%, 0);
+}
+
 .project-card-media {
   position: relative;
   overflow: hidden;

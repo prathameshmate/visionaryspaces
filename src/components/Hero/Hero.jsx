@@ -151,7 +151,7 @@ export function Hero() {
           <div
             className="hero-poster-wrap"
             role="img"
-            aria-label="Typographic design spelling portfolio: design is so simple, that is why, it is so complicated. Pranali Mate, architect, selected works, visionary spaces."
+            aria-label="Typographic design spelling portfolio: design is so simple, that is why, it is so complicated. Pranali Mate, architect, selected works."
           >
             <svg
               viewBox={L.viewBox}

@@ -23,6 +23,7 @@
   --ink-light: hsl(0, 0%, 29%);
   --ink-muted: hsl(0, 0%, 48%);
   --divider: hsl(40, 10%, 88%);
+  --divider-strong: rgba(26, 26, 26, 0.16);
   --radius: 0rem;
 
   /* Contact section (Reference 2) tokens */

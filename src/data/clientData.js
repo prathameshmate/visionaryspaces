@@ -45,13 +45,41 @@ export const CLIENT_DATA = {
     },
   },
   about: {
-    eyebrow: 'About Me',
+    heading: 'ABOUT ME :)',
     paragraphs: [
-      'I am an architect who sees design as an ongoing conversation between people, place, and purpose. For me, architecture is about understanding people and solving real problems to shape places that feel purposeful and lasting.',
-      'My process begins with observation and reflection. Good design does not need to be loud; it needs to be honest, thoughtful, and timeless.',
-      'I enjoy every stage of a project, from the first concept sketch to technical coordination and on-site decisions. My experience spans residential, commercial, industrial, and high-rise projects, including design development, BIM, construction documentation, facade coordination, consultant coordination, and project execution.',
-      'Detail-oriented and collaborative, I thrive where design, technology, and execution meet. I believe the best ideas emerge when people work toward a shared vision. I remain curious and constantly evolving, and aim to create spaces that are meaningful, technically sound, and built with integrity.',
+      {
+        lead: 'I am an architect who sees design as an ongoing conversation between people, place, and purpose. For me, architecture is about understanding people and solving real problems to shape places that feel purposeful and lasting.',
+      },
+      {
+        before: 'My process begins with observation and reflection. ',
+        highlight:
+          'Good design does not need to be loud; it needs to be honest, thoughtful, and timeless.',
+        after: '',
+      },
+      {
+        text: 'I enjoy every stage of a project, from the first concept sketch to technical coordination and on-site decisions. My experience spans residential, commercial, industrial, and high-rise projects, including design development, BIM, construction documentation, facade coordination, consultant coordination, and project execution.',
+      },
+      {
+        before:
+          'Detail-oriented and collaborative, I thrive where design, technology, and execution meet. ',
+        highlight:
+          'I believe the best ideas emerge when people work toward a shared vision.',
+        after:
+          ' I remain curious and constantly evolving, and aim to create spaces that are meaningful, technically sound, and built with integrity.',
+      },
     ],
+    profile: {
+      fullName: 'PRANALI SUDAM MATE',
+      details: [
+        { label: 'DOB -', value: '9/10/2003', href: null },
+        { label: 'CONTACT -', value: '9145027197', href: 'tel:+919145027197' },
+        {
+          label: 'EMAIL -',
+          value: EMAIL_ADDRESS,
+          href: `mailto:${EMAIL_ADDRESS}`,
+        },
+      ],
+    },
     ctaLabel: 'Connect with me',
     ctaHref: '#contact',
   },
@@ -60,36 +88,49 @@ export const CLIENT_DATA = {
     heading: 'What I Do',
     items: [
       {
-        title: 'Brand Strategy',
+        title: 'Architectural Design',
         description:
-          'Positioning and narrative frameworks that create lasting differentiation.',
+          'Concept generation, spatial zoning, and context-responsive design shaped around people and site.',
       },
       {
-        title: 'Visual Identity',
+        title: 'Design Development',
         description:
-          'Distinctive design systems built on strategic foundations.',
+          'Refining schematic layouts into cohesive, buildable plans, materiality, and interior-exterior resolution.',
       },
       {
-        title: 'Art Direction',
+        title: 'BIM & Documentation',
         description:
-          'Creative guidance that brings brand visions to life with precision.',
+          'Coordinated Revit modeling, multi-discipline integration, and accurate construction documentation packages.',
+      },
+      {
+        title: 'Façade Development',
+        description:
+          'Envelope articulation, solar shading, glazing systems, and tectonic elevation studies.',
+      },
+      {
+        title: 'Consultant Coordination',
+        description:
+          'Aligning structural, MEP, landscape, and specialist consultant workflows seamlessly across stages.',
+      },
+      {
+        title: 'Technical Detailing',
+        description:
+          'Execution-ready working drawings, material junctions, and practical on-site construction resolution.',
       },
     ],
     ctaLabel: 'Explore Services',
     ctaHref: '#contact',
   },
   cta: {
-    headingPrefix: "Let's create something ",
-    headingEmphasis: 'meaningful.',
-    description:
-      "I'd love to hear about what you're building and how we can collaborate.",
+    headingPrefix: 'Good design is ',
+    headingEmphasis: 'invisible.',
+    lines: ['It solves problems', 'Without drawing attention', 'to itself'],
     buttonLabel: 'Get in Touch',
     buttonHref: '#contact',
   },
   footer: {
     tagline:
       'Designer crafting distinctive identities and spaces with intention and restraint.',
-    copyright: '© 2026 Pranali Mate. All rights reserved.',
-    studioLabel: 'VisionarySpaces',
+    copyright: `© ${new Date().getFullYear()} Pranali Mate. All rights reserved.`,
   },
 };

@@ -4,6 +4,40 @@ import { ArrowRightIcon } from '../common/Icons';
 import { ScrollReveal } from '../common/ScrollReveal';
 import './Projects.css';
 
+function ProjectCardContent({ project }) {
+  return (
+    <>
+      <div
+        className="project-card-media"
+        style={{ aspectRatio: project.aspectRatio }}
+      >
+        <img
+          src={project.image}
+          alt={project.alt}
+          loading="lazy"
+          decoding="async"
+          className="project-card-image"
+          style={{ objectPosition: project.objectPosition || 'center' }}
+        />
+        <div className="project-card-overlay" aria-hidden="true" />
+      </div>
+
+      <div className="project-card-meta">
+        <h3 className="project-card-title">{project.title}</h3>
+        <div className="project-card-details">
+          <span className="project-card-category">{project.category}</span>
+          {project.href && (
+            <>
+              <span className="project-card-dot" aria-hidden="true" />
+              <span className="project-card-link-hint">View Project</span>
+            </>
+          )}
+        </div>
+      </div>
+    </>
+  );
+}
+
 export function Projects() {
   return (
     <section id="work" className="section-padding projects-section">
@@ -18,39 +52,21 @@ export function Projects() {
         <div className="projects-grid">
           {FEATURED_PROJECTS.map((project) => (
             <ScrollReveal key={project.id} delay={project.delay}>
-              <a
-                href={project.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="project-card"
-                aria-label={`${project.title} — Open project file in new tab`}
-              >
-                <div
-                  className="project-card-media"
-                  style={{ aspectRatio: project.aspectRatio }}
+              {project.href ? (
+                <a
+                  href={project.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="project-card"
+                  aria-label={`${project.title} — View project on INI Design Studio`}
                 >
-                  <img
-                    src={project.image}
-                    alt={project.alt}
-                    loading="lazy"
-                    decoding="async"
-                    className="project-card-image"
-                    style={{ objectPosition: project.objectPosition || 'center' }}
-                  />
-                  <div className="project-card-overlay" aria-hidden="true" />
-                </div>
-
-                <div className="project-card-meta">
-                  <h3 className="project-card-title">{project.title}</h3>
-                  <div className="project-card-details">
-                    <span className="project-card-category">
-                      {project.category}
-                    </span>
-                    <span className="project-card-dot" aria-hidden="true" />
-                    <span className="project-card-link-hint">View Project</span>
-                  </div>
-                </div>
-              </a>
+                  <ProjectCardContent project={project} />
+                </a>
+              ) : (
+                <article className="project-card project-card--static">
+                  <ProjectCardContent project={project} />
+                </article>
+              )}
             </ScrollReveal>
           ))}
         </div>

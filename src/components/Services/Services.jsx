@@ -18,16 +18,17 @@ export function Services() {
 
         <div className="services-grid">
           {services.items.map((service, index) => (
-            <ScrollReveal key={service.title} delay={index * 100}>
-              <div className="service-card">
+            <ScrollReveal key={service.title} delay={(index % 3) * 80}>
+              <article className="service-card">
+                <span className="service-index">{service.number}</span>
                 <h3 className="service-title">{service.title}</h3>
                 <p className="service-description">{service.description}</p>
-              </div>
+              </article>
             </ScrollReveal>
           ))}
         </div>
 
-        <ScrollReveal delay={200}>
+        <ScrollReveal delay={180}>
           <div className="services-footer-cta">
             <a href={services.ctaHref} className="arrow-link">
               <span>{services.ctaLabel}</span>
